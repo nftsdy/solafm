@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLA FM — Cozy Lo-Fi Radio &amp; Second-Monitor Focus Studio</title>
+  <meta name="description" content="80 curated 24/7 lo-fi, chillhop, jazz, synthwave &amp; ambient channels organized by purpose: Study, Coding, Cleaning, Sleep, Reading, Night Drive, Gaming &amp; Morning Coffee." />
+  <meta name="theme-color" content="#0B0D14" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Open Graph / X Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://solafm.online/" />
+  <meta property="og:title" content="SOLA FM — 80 Cozy Lo-Fi &amp; Ambient Channels for Your Second Monitor" />
+  <meta property="og:description" content="Curated 24/7 lo-fi, chillhop, jazz &amp; ambient radio by activity (Study, Coding, Cleaning, Sleep, Reading, Night Drive, Gaming &amp; Morning Coffee) + Ambient Mixer, Pomodoro &amp; Fullscreen Zen Mode." />
+  <meta property="og:image" content="https://solafm.online/og-solafm.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SOLA FM — Cozy Lo-Fi Radio &amp; Second-Monitor Studio" />
+  <meta name="twitter:description" content="80 curated lo-fi &amp; ambient channels by purpose + live ambient soundscape mixer, Pomodoro clock &amp; fullscreen Zen Mode. $0 forever." />
+  <meta name="twitter:image" content="https://solafm.online/og-solafm.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <script>
+    (function(){try{var p=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("sola_theme_v1");var t=(p==="day"||p==="night")?p:(s==="day"||s==="night"?s:"night");document.documentElement.dataset.theme=t;}catch(_){}})();
+  </script>
+</head>
+<body data-theme="night">
+  <!-- Subtle Living Atmospheric Canvas (Twinkling Night Stars <-> Warm Day Sun Motes) -->
+  <canvas id="ambientSkyCanvas" class="sky-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="sky-wash" id="skyWash" aria-hidden="true"></div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sola-header">
+    <div class="sola-header-inner">
+      <button class="brand-mark" id="brandBtn" type="button" aria-label="SOLA FM Home">
+        <span class="vinyl-emblem" id="brandVinyl" aria-hidden="true">
+          <span class="vinyl-sheen"></span>
+          <span class="vinyl-grooves"></span>
+          <span class="vinyl-label">
+            <span class="vinyl-label-mark"></span>
+            <span class="vinyl-core"></span>
+          </span>
+        </span>
+        <span class="brand-copy">
+          <strong>SOLA <em>fm</em></strong>
+          <small>COZY LO-FI LISTENING ROOM</small>
+        </span>
+      </button>
+
+      <nav class="sola-nav" role="tablist" aria-label="Main navigation">
+        <button class="nav-tab is-active" data-view="listen" role="tab" aria-selected="true" type="button">Radio</button>
+        <button class="nav-tab" data-view="moods" role="tab" aria-selected="false" type="button">For Every Activity</button>
+        <button class="nav-tab" data-view="favorites" role="tab" aria-selected="false" type="button">
+          Favorites <span class="fav-count" id="favCountBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Top-Right Live Instant Search -->
+        <div class="hdr-search-wrap" id="hdrSearchWrap">
+          <svg class="ico-search" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+            <circle cx="8.8" cy="8.8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M13.2 13.2L17.2 17.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+          <input type="search" id="hdrSearchInput" class="hdr-search-input" placeholder="Search stations or moods..." autocomplete="off" />
+          <div class="hdr-search-drop is-hidden" id="hdrSearchDrop"></div>
+        </div>
+
+        <!-- Signature Animated Sun <-> Moon Celestial Sky Toggle -->
+        <button class="celestial-toggle" id="celestialToggle" type="button" title="Switch Day / Night Atmosphere" aria-label="Switch between Day and Night mode" aria-pressed="true">
+          <span class="sky-pill-bg">
+            <!-- Twinkling Stars (visible at Night) -->
+            <span class="mini-star s1"></span>
+            <span class="mini-star s2"></span>
+            <span class="mini-star s3"></span>
+            <!-- Soft Drifting Clouds (visible by Day) -->
+            <span class="mini-cloud c1"></span>
+            <span class="mini-cloud c2"></span>
+            <!-- Rising / Setting Sun -->
+            <span class="celestial-body body-sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18">
+                <circle cx="12" cy="12" r="5.2" fill="#FFF7D6"/>
+                <g stroke="#FFF2B8" stroke-width="1.9" stroke-linecap="round">
+                  <path d="M12 2.4v2.1M12 19.5v2.1M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M2.4 12h2.1M19.5 12h2.1M4.8 19.2l1.5-1.5M17.7 6.3l1.5-1.5"/>
+                </g>
+              </svg>
+            </span>
+            <!-- Rising / Setting Crescent Moon -->
+            <span class="celestial-body body-moon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17">
+                <path d="M20.2 14.9A8.6 8.6 0 019.1 3.8a8.8 8.8 0 1011.1 11.1z" fill="#FCE9B8"/>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <!-- Second-Monitor Zen Mode Button -->
+        <button class="zen-trigger-btn" id="zenOpenBtn" type="button" title="Second-Monitor Zen Mode (Press Z)">
+          <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+            <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Zen Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="sola-main">
+
+    <!-- ==================== VIEW 1: LISTENING ROOM ==================== -->
+    <section class="sola-pane is-active" data-pane="listen">
+      <div class="listening-room">
+        <!-- LEFT PRIMARY COLUMN: LIVE CINEMA STAGE + PURPOSE FILTERS + ALL STATIONS -->
+        <div class="primary-col">
+          <!-- Hero Live Radio Cinema Card -->
+          <div class="stage-card" id="stageCard">
+            <div class="stage-viewport" id="stageViewport">
+              <img class="stage-poster" id="stagePoster" src="" alt="" />
+              <div class="stage-yt-mount" id="stageYtMount"></div>
+              <div class="stage-vignette" aria-hidden="true"></div>
+
+              <!-- Floating Top Overlay Bar inside Stage -->
+              <div class="stage-top-bar">
+                <div class="stage-badges">
+                  <span class="live-chip" id="stageLiveChip"><i class="live-dot"></i><span id="stageLiveTxt">LIVE 24/7</span></span>
+                  <span class="purpose-chip" id="stagePurposeChip">STUDY &amp; EXAMS</span>
+                </div>
+                <div class="stage-top-right">
+                  <button class="stage-icon-pill" id="stageFavBtn" type="button" title="Save to Favorites" aria-label="Favorite station">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </button>
+                  <button class="stage-icon-pill stage-zen-pill" id="stageZenBtn" type="button" title="Open Fullscreen Second-Monitor Mode">
+                    <svg viewBox="0 0 20 20" width="14" height="14"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>2nd Monitor</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Click-to-Tune Play Overlay (shown only when paused / initial quiet state) -->
+              <button class="stage-center-play is-hidden" id="stageCenterPlay" type="button" aria-label="Play station">
+                <span class="center-play-ring">
+                  <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.2L19.5 12 8 18.8V5.2z" fill="currentColor"/></svg>
+                </span>
+              </button>
+            </div>
+
+            <!-- Tactile Hi-Fi Vinyl Control Deck -->
+            <div class="hifi-deck">
+              <div class="deck-now">
+                <div class="mini-vinyl" id="miniVinyl">
+                  <img id="miniVinylImg" src="" alt="" />
+                  <span class="mini-vinyl-hole"></span>
+                </div>
+                <div class="deck-meta">
+                  <div class="deck-title-row">
+                    <h1 class="deck-title" id="deckTitle">Lofi Girl — Beats to Relax / Study To</h1>
+                    <span class="eq-bars" id="deckEq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <p class="deck-sub" id="deckSub">Lofi Girl · Warm vinyl study beats</p>
+                </div>
+              </div>
+
+              <div class="deck-controls">
+                <button class="ctrl-btn" id="btnPrevStation" type="button" title="Previous Station" aria-label="Previous station">
+                  <svg viewBox="0 0 20 20" width="16" height="16"><path d="M4.5 4.5v11M15.5 4.8L7.5 10l8 5.2V4.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="ctrl-btn ctrl-play-main" id="btnPlayPause" type="button" title="Play / Pause (Space)" aria-label="Play or Pause"></button>
+                <button class="ctrl-btn" id="btnNextStation" type="button" title="Next Station" aria-label="Next station">
+                  <svg viewBox="0 0 20 20" width="16" height="16"><path d="M15.5 4.5v11M4.5 4.8L12.5 10l-8 5.2V4.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="ctrl-btn" id="btnShuffle" type="button" title="Surprise Me (Random Cozy Station)" aria-label="Shuffle station">
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h3.2l6.6 8H17M14.5 11.5L17 14l-2.5 2.5M3 14h3.2l2-2.4M11.6 7.8L12.8 6H17M14.5 3.5L17 6l-2.5 2.5"/>
+                  </svg>
+                </button>
+
+                <div class="vol-group">
+                  <button class="ctrl-btn ctrl-vol-btn" id="btnMute" type="button" title="Mute / Unmute (M)" aria-label="Mute or unmute"></button>
+                  <input type="range" id="volSlider" class="sola-range" min="0" max="100" value="38" aria-label="Music volume" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Purpose / Activity Category Filter Bar -->
+          <section class="catalog-wrap">
+            <div class="catalog-head">
+              <div>
+                <span class="kicker">CURATED FOR YOUR MOMENT</span>
+                <h2 class="section-h2">What are you doing right now?</h2>
+              </div>
+              <div class="catalog-search-box">
+                <svg class="ico-search" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                  <circle cx="8.8" cy="8.8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M13.2 13.2L17.2 17.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+                <input type="search" id="gridSearchInput" class="inline-search" placeholder="Filter channels..." autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="mood-pills" id="moodPills" role="tablist" aria-label="Filter by activity"></div>
+
+            <!-- All Stations Visual Grid -->
+            <div class="stations-grid" id="stationsGrid"></div>
+          </section>
+        </div>
+
+        <!-- RIGHT SECOND-MONITOR COMPANION RAIL (CLOCK + POMODORO + AMBIENT MIXER + QUICK QUEUE) -->
+        <aside class="studio-rail" aria-label="Second-Monitor Studio Tools">
+          <!-- 1. Aesthetic Clock & Pomodoro Focus Timer -->
+          <div class="rail-card clock-card">
+            <div class="clock-top">
+              <div>
+                <span class="kicker" id="clockGreeting">LATE NIGHT SESSION</span>
+                <div class="clock-readout" id="clockReadout">05:34</div>
+                <div class="clock-date" id="clockDate">Tuesday · Warm Ambient Mode</div>
+              </div>
+              <div class="pomo-ring-wrap">
+                <svg class="pomo-svg" viewBox="0 0 84 84">
+                  <circle class="pomo-track" cx="42" cy="42" r="36"/>
+                  <circle class="pomo-prog" id="pomoRing" cx="42" cy="42" r="36" stroke-dasharray="226.2" stroke-dashoffset="0"/>
+                </svg>
+                <span class="pomo-time" id="pomoDisplay">25:00</span>
+              </div>
+            </div>
+
+            <div class="pomo-presets" id="pomoPresets">
+              <button class="pomo-chip is-active" data-mins="25" type="button">25m Study</button>
+              <button class="pomo-chip" data-mins="50" type="button">50m Deep</button>
+              <button class="pomo-chip" data-mins="15" type="button">15m Clean</button>
+              <button class="pomo-chip" data-mins="5" type="button">5m Break</button>
+            </div>
+
+            <div class="pomo-actions">
+              <button class="pomo-btn pomo-start" id="pomoStartBtn" type="button">Start Session</button>
+              <button class="pomo-btn" id="pomoResetBtn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <!-- 2. Real Procedural Web Audio Ambient Soundscape Mixer -->
+          <div class="rail-card mixer-card">
+            <div class="rail-card-head">
+              <div>
+                <span class="kicker">AMBIENT SOUNDSCAPE MIXER</span>
+                <h3 class="rail-title">Layer Cozy Textures</h3>
+              </div>
+              <button class="text-mini-btn" id="mixerMuteAllBtn" type="button">Mute all</button>
+            </div>
+
+            <div class="mixer-presets" id="mixerPresets">
+              <button class="mix-preset" data-preset="rainyCafe" type="button">Rainy Study</button>
+              <button class="mix-preset" data-preset="fireplace" type="button">Vinyl Hearth</button>
+              <button class="mix-preset" data-preset="coastal" type="button">Night Coast</button>
+            </div>
+
+            <div class="mixer-sliders" id="mixerSliders"></div>
+          </div>
+
+          <!-- 3. Quick Station Directory + Live Search -->
+          <div class="rail-card queue-card">
+            <div class="rail-card-head">
+              <div>
+                <span class="kicker">ALL CHANNELS</span>
+                <h3 class="rail-title">Quick Tuner <span class="queue-cnt" id="queueCount">0</span></h3>
+              </div>
+            </div>
+            <div class="rail-search-wrap">
+              <svg class="ico-search" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                <circle cx="8.8" cy="8.8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M13.2 13.2L17.2 17.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="railSearchInput" class="rail-search-input" placeholder="Search all stations..." autocomplete="off" />
+            </div>
+            <div class="queue-list" id="queueList"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: FOR EVERY ACTIVITY (PURPOSE ROOMS) ==================== -->
+    <section class="sola-pane" data-pane="moods">
+      <div class="moods-hero">
+        <span class="kicker">SOUNDTRACKS BY PURPOSE</span>
+        <h2 class="moods-h1">Pick what you're doing — we'll set the room.</h2>
+        <p class="moods-sub">Each room tunes into a curated set of channels tailored for your pace — from deep study &amp; coding to upbeat cleaning grooves and midnight wind-down.</p>
+      </div>
+      <div class="activity-rooms-grid" id="activityRoomsGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: FAVORITES ==================== -->
+    <section class="sola-pane" data-pane="favorites">
+      <div class="moods-hero">
+        <span class="kicker">YOUR PERSONAL ROTATION</span>
+        <h2 class="moods-h1">Saved Stations</h2>
+        <p class="moods-sub">Hover any station card and click the heart to keep your favorite rooms one click away.</p>
+      </div>
+      <div class="stations-grid" id="favoritesGrid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== FULLSCREEN SECOND-MONITOR ZEN MODE OVERLAY ==================== -->
+  <div class="zen-overlay is-hidden" id="zenOverlay" aria-hidden="true">
+    <img class="zen-bg-img" id="zenBgImg" src="" alt="" />
+    <div class="zen-scrim" aria-hidden="true"></div>
+    <div class="zen-content">
+      <div class="zen-top-row">
+        <div class="zen-clock-block">
+          <div class="zen-big-clock" id="zenClock">05:34</div>
+          <div class="zen-clock-sub" id="zenSub">LATE NIGHT SESSION · 25:00 FOCUS</div>
+        </div>
+        <button class="zen-exit-btn" id="zenCloseBtn" type="button" title="Exit Zen Mode (Esc / Z)">
+          <svg viewBox="0 0 20 20" width="15" height="15"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Exit Zen</span>
+        </button>
+      </div>
+
+      <div class="zen-bottom-dock">
+        <div class="zen-dock-meta">
+          <span class="live-chip"><i class="live-dot"></i><span id="zenMoodTag">STUDY</span></span>
+          <strong class="zen-st-title" id="zenTitle">Lofi Girl — Beats to Relax / Study To</strong>
+          <span class="zen-st-ch" id="zenChannel">Lofi Girl</span>
+        </div>
+        <div class="zen-dock-btns">
+          <button class="ctrl-btn" id="zenPrevBtn" type="button" aria-label="Previous">
+            <svg viewBox="0 0 20 20" width="15" height="15"><path d="M4.5 4.5v11M15.5 4.8L7.5 10l8 5.2V4.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="ctrl-btn ctrl-play-main" id="zenPlayBtn" type="button" aria-label="Play or Pause"></button>
+          <button class="ctrl-btn" id="zenNextBtn" type="button" aria-label="Next">
+            <svg viewBox="0 0 20 20" width="15" height="15"><path d="M15.5 4.5v11M4.5 4.8L12.5 10l-8 5.2V4.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="ctrl-btn" id="zenThemeBtn" type="button" title="Toggle Day / Night">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M20.2 14.9A8.6 8.6 0 019.1 3.8a8.8 8.8 0 1011.1 11.1z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sola-toast is-hidden" id="solaToast" role="status" aria-live="polite"></div>
+
+  <footer class="sola-footer">
+    <div class="sola-footer-inner">
+      <div><strong>SOLA FM</strong> · Warm lo-fi &amp; ambient radio curated for second-monitor focus · 100% official YouTube artist streams.</div>
+      <div>$0 forever · Press <kbd>Space</kbd> Play · <kbd>Z</kbd> Zen Mode · <kbd>D</kbd> Day/Night · Built by <a href="https://x.com/0xsdy" target="_blank" rel="noopener noreferrer">@0xsdy</a></div>
+    </div>
+  </footer>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="stations.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+</body>
+</html>
